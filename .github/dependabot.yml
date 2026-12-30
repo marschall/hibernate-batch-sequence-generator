@@ -9,7 +9,7 @@ updates:
       - dependency-name: "org.hibernate.orm:hibernate-platform"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
-    directory: "/.github/workflows"
+    directory: "/"
     schedule:
       interval: "weekly"
     target-branch: "v3"
