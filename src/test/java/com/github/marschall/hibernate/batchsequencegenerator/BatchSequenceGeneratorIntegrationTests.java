@@ -55,9 +55,9 @@ public class BatchSequenceGeneratorIntegrationTests {
     parameters.add(Arguments.of(H2Configuration.class, "h2-batched"));
     parameters.add(Arguments.of(PostgresConfiguration.class, "postgres-default"));
     parameters.add(Arguments.of(PostgresConfiguration.class, "postgres-batched"));
+    parameters.add(Arguments.of(FirebirdConfiguration.class, "firebird-default"));
+    parameters.add(Arguments.of(FirebirdConfiguration.class, "firebird-batched"));
     if (!isGitHubActions()) {
-      parameters.add(Arguments.of(FirebirdConfiguration.class, "firebird-default"));
-      parameters.add(Arguments.of(FirebirdConfiguration.class, "firebird-batched"));
       parameters.add(Arguments.of(MariaDbConfiguration.class, "maria-default"));
       parameters.add(Arguments.of(MariaDbConfiguration.class, "maria-batched"));
       parameters.add(Arguments.of(SqlServerConfiguration.class, "sqlserver-default"));
