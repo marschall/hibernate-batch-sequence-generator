@@ -21,6 +21,14 @@ jobs:
           POSTGRES_PASSWORD: 'Cent-Quick-Space-Bath-8'
         ports:
           - 5432:5432
+      firebird:
+        image: firebirdsql/firebird
+        env:
+          FIREBIRD_USER: 'jdbc'
+          FIREBIRD_PASSWORD: 'Cent-Quick-Space-Bath-8'
+          FIREBIRD_DATABASE: 'jdbc.fdb'
+        ports:
+          - 3050:3050
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Set up JDKs
