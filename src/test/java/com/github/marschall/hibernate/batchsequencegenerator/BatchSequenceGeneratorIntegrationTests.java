@@ -1,5 +1,7 @@
 package com.github.marschall.hibernate.batchsequencegenerator;
 
+import static com.github.marschall.hibernate.batchsequencegenerator.GitHubActions.isGitHubActions;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -51,27 +53,19 @@ public class BatchSequenceGeneratorIntegrationTests {
     parameters.add(Arguments.of(HsqlConfiguration.class, "hsql-batched"));
     parameters.add(Arguments.of(H2Configuration.class, "h2-default"));
     parameters.add(Arguments.of(H2Configuration.class, "h2-batched"));
-    if (hasDocker()) {
+    parameters.add(Arguments.of(PostgresConfiguration.class, "postgres-default"));
+    parameters.add(Arguments.of(PostgresConfiguration.class, "postgres-batched"));
+    if (!isGitHubActions()) {
       parameters.add(Arguments.of(FirebirdConfiguration.class, "firebird-default"));
       parameters.add(Arguments.of(FirebirdConfiguration.class, "firebird-batched"));
       parameters.add(Arguments.of(MariaDbConfiguration.class, "maria-default"));
       parameters.add(Arguments.of(MariaDbConfiguration.class, "maria-batched"));
       parameters.add(Arguments.of(SqlServerConfiguration.class, "sqlserver-default"));
       parameters.add(Arguments.of(SqlServerConfiguration.class, "sqlserver-batched"));
-      parameters.add(Arguments.of(PostgresConfiguration.class, "postgres-default"));
-      parameters.add(Arguments.of(PostgresConfiguration.class, "postgres-batched"));
       parameters.add(Arguments.of(OracleConfiguration.class, "oracle-default"));
       parameters.add(Arguments.of(OracleConfiguration.class, "oracle-batched"));
     }
     return parameters;
-  }
-  
-  private static boolean hasDocker() {
-    return !isGitHubActions();
-  }
-
-  private static boolean isGitHubActions() {
-    return System.getenv().getOrDefault("GITHUB_ACTIONS", "false").equals("true");
   }
 
   private void setUp(Class<?> dataSourceConfiguration, String persistenceUnitName) {
@@ -105,7 +99,7 @@ public class BatchSequenceGeneratorIntegrationTests {
   }
 
   private void tearDown() {
-    if (this.applicationContext == null) { // unsupported database on travis
+    if (this.applicationContext == null) {
       return;
     }
     this.applicationContext.close();

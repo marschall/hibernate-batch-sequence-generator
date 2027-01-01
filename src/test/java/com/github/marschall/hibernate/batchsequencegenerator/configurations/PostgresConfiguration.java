@@ -1,5 +1,7 @@
 package com.github.marschall.hibernate.batchsequencegenerator.configurations;
 
+import static com.github.marschall.hibernate.batchsequencegenerator.GitHubActions.isGitHubActions;
+
 import java.sql.SQLException;
 
 import javax.sql.DataSource;
@@ -27,7 +29,7 @@ public class PostgresConfiguration {
     }
     SingleConnectionDataSource dataSource = new SingleConnectionDataSource();
     dataSource.setSuppressClose(true);
-    String userName = System.getProperty("user.name");
+    String userName = isGitHubActions() ? "jdbc-postgres" : System.getProperty("user.name");
     dataSource.setUrl("jdbc:postgresql:" + userName);
     dataSource.setUsername(userName);
 
